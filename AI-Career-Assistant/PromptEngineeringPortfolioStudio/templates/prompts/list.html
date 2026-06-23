@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Your Prompts</h3>
+<div class="mb-3">
+  <form class="d-flex" method="get">
+    <input name="q" class="form-control me-2" placeholder="Search prompts...">
+    <button class="btn btn-outline-secondary">Search</button>
+  </form>
+</div>
+<table class="table">
+  <thead><tr><th>Title</th><th>Category</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for p in prompts %}
+    <tr>
+      <td>{{ p.title }}</td>
+      <td>{{ p.category }}</td>
+      <td>
+        <a href="/prompts/{{p.id}}/versions" class="btn btn-sm btn-outline-primary">Versions</a>
+        <a href="/prompts/{{p.id}}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+        <form method="post" action="/prompts/{{p.id}}/delete" style="display:inline;" onsubmit="return confirm('Delete?')">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

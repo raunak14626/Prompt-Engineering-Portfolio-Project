@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title">Skills</h2>
+    <p class="text-muted">Add skills to showcase your expertise.</p>
+
+    <h5 class="mt-4">Add New Skill</h5>
+    <form method="POST" action="/profile/skills/add">
+      {{ form.hidden_tag() }}
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-2">
+            {{ form.skill_name.label }}
+            {{ form.skill_name(class="form-control") }}
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-2">
+            {{ form.proficiency.label }}
+            {{ form.proficiency(class="form-select") }}
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="mb-2">
+            {{ form.submit(class="btn btn-primary w-100 mt-4") }}
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <h5 class="mt-4">Your Skills</h5>
+    {% if skills %}
+      <ul class="list-group">
+        {% for skill in skills %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <strong>{{ skill.skill_name }}</strong><br>
+              <small class="text-muted">{{ skill.proficiency }}</small>
+            </div>
+            <form method="POST" action="/profile/skills/{{ skill.id }}/delete" style="display:inline;">
+              <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this skill?')">Delete</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">No skills added yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 700px;" data-wizard-step="0">
+
+  <!-- Progress dots -->
+  <div class="text-center mb-4" style="display:flex; justify-content:center; gap:12px;">
+    <span class="wizard-dot active" style="width:14px;height:14px;border-radius:50%;display:inline-block;background:#667eea;"></span>
+    <span class="wizard-dot" style="width:14px;height:14px;border-radius:50%;display:inline-block;background:#ccc;"></span>
+    <span class="wizard-dot" style="width:14px;height:14px;border-radius:50%;display:inline-block;background:#ccc;"></span>
+    <span class="wizard-dot" style="width:14px;height:14px;border-radius:50%;display:inline-block;background:#ccc;"></span>
+  </div>
+
+  <!-- Step 1: Profile -->
+  <div id="wizard-step-profile" class="card p-4 mb-3">
+    <h4>Step 1: Your Profile</h4>
+    <p class="text-muted">Fill in your personal details. Default placeholders are pre-filled.</p>
+    <form action="/profile/edit/wizard/save-profile" method="POST">
+      {{ profile_form.hidden_tag() }}
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        {{ profile_form.name(class='form-control', placeholder='Raunak Sharma') }}
+        <small id="error-name" class="text-danger wizard-error"></small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        {{ profile_form.email(class='form-control', placeholder='you@example.com') }}
+        <small id="error-email" class="text-danger wizard-error"></small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        {{ profile_form.phone(class='form-control', placeholder='+91-9876543210') }}
+        <small id="error-phone" class="text-danger wizard-error"></small>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">LinkedIn URL</label>
+          {{ profile_form.linkedin(class='form-control', placeholder='https://linkedin.com/in/...') }}
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">GitHub URL</label>
+          {{ profile_form.github(class='form-control', placeholder='https://github.com/...') }}
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">College</label>
+        {{ profile_form.college(class='form-control', placeholder='ABC Institute of Technology') }}
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Degree</label>
+          {{ profile_form.degree(class='form-control', placeholder='B.Tech Computer Science') }}
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Graduation Year</label>
+          {{ profile_form.graduation_year(class='form-control', placeholder='2027') }}
+        </div>
+      </div>
+      <div class="d-flex justify-content-between">
+        <span></span>
+        <button type="button" class="btn btn-primary wizard-next">Next →</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Step 2: Skills -->
+  <div id="wizard-step-skills" class="card p-4 mb-3" style="display:none;">
+    <h4>Step 2: Add a Skill</h4>
+    <p class="text-muted">Add your top skills one by one. Skip if done.</p>
+    <form action="/profile/edit/wizard/save-skill" method="POST">
+      {{ skill_form.hidden_tag() }}
+      <div class="mb-3">
+        <label class="form-label">Skill Name</label>
+        {{ skill_form.skill_name(class='form-control', placeholder='Python') }}
+        <small id="error-skill_name" class="text-danger wizard-error"></small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Proficiency</label>
+        {{ skill_form.proficiency(class='form-select') }}
+        <small id="error-proficiency" class="text-danger wizard-error"></small>
+      </div>
+      <div class="d-flex justify-content-between">
+        <button type="button" class="btn btn-outline-secondary wizard-skip">Skip</button>
+        <button type="button" class="btn btn-primary wizard-next">Add & Next →</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Step 3: Projects -->
+  <div id="wizard-step-projects" class="card p-4 mb-3" style="display:none;">
+    <h4>Step 3: Add a Project</h4>
+    <p class="text-muted">Add your projects. Skip if done.</p>
+    <form action="/profile/edit/wizard/save-project" method="POST">
+      {{ project_form.hidden_tag() }}
+      <div class="mb-3">
+        <label class="form-label">Project Title</label>
+        {{ project_form.title(class='form-control', placeholder='AI Portfolio Builder') }}
+        <small id="error-title" class="text-danger wizard-error"></small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        {{ project_form.category(class='form-control', placeholder='Web App') }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        {{ project_form.description(class='form-control', rows='2', placeholder='A portfolio generator for prompt engineering portfolios.') }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Technologies</label>
+        {{ project_form.technologies(class='form-control', placeholder='Python, Flask, Bootstrap') }}
+      </div>
+      <div class="d-flex justify-content-between">
+        <button type="button" class="btn btn-outline-secondary wizard-skip">Skip</button>
+        <button type="button" class="btn btn-primary wizard-next">Add & Next →</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Step 4: Achievements -->
+  <div id="wizard-step-achievements" class="card p-4 mb-3" style="display:none;">
+    <h4>Step 4: Add an Achievement</h4>
+    <p class="text-muted">Add your achievements and certifications.</p>
+    <form action="/profile/edit/wizard/save-achievement" method="POST">
+      {{ achievement_form.hidden_tag() }}
+      <div class="mb-3">
+        <label class="form-label">Type</label>
+        {{ achievement_form.achievement_type(class='form-select') }}
+        <small id="error-achievement_type" class="text-danger wizard-error"></small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        {{ achievement_form.title(class='form-control', placeholder='Certified Prompt Engineer') }}
+        <small id="error-title" class="text-danger wizard-error"></small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        {{ achievement_form.description(class='form-control', rows='2', placeholder='Completed advanced prompt engineering certification.') }}
+      </div>
+      <div class="d-flex justify-content-between">
+        <button type="button" class="btn btn-outline-secondary wizard-skip">Skip</button>
+        <button type="button" class="btn btn-success wizard-next">Add & Finish 🎉</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/portfolio_wizard.js"></script>
+{% endblock %}

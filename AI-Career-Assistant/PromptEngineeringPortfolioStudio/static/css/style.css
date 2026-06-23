@@ -1,0 +1,39 @@
+:root{
+  --bg:#ffffff;
+  --text:#0f172a;
+  --card:#ffffff;
+  --border:rgba(15,23,42,.12);
+  --muted:rgba(15,23,42,.7);
+}
+
+[data-theme="dark"]{
+  --bg:#0b1220;
+  --text:#e5e7eb;
+  --card:#0f1b33;
+  --border:rgba(229,231,235,.14);
+  --muted:rgba(229,231,235,.72);
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+}
+
+.sidebar{
+  border-right:1px solid var(--border);
+  min-height: calc(100vh - 56px);
+}
+
+.table{
+  color:var(--text);
+}
+
+.navbar{
+  border-bottom:1px solid var(--border);
+}
+

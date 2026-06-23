@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title">Edit Profile</h2>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            {{ form.name.label }}
+            {{ form.name(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.email.label }}
+            {{ form.email(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.phone.label }}
+            {{ form.phone(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.linkedin.label }}
+            {{ form.linkedin(class="form-control") }}
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            {{ form.github.label }}
+            {{ form.github(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.college.label }}
+            {{ form.college(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.degree.label }}
+            {{ form.degree(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.graduation_year.label }}
+            {{ form.graduation_year(class="form-control") }}
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        {{ form.submit(class="btn btn-primary") }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

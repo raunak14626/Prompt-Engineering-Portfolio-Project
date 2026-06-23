@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Versions for {{ prompt.title }}</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.prompt_text.label }}{{ form.prompt_text(class='form-control', rows=4) }}</div>
+  <div class="mb-3">{{ form.notes.label }}{{ form.notes(class='form-control') }}</div>
+  <div>{{ form.submit(class='btn btn-primary') }}</div>
+</form>
+
+<hr>
+<ul>
+  {% for v in versions %}
+  <li>v{{ v.version_number }} - {{ v.created_at.strftime('%Y-%m-%d') }} - {{ v.prompt_text[:120] }}...</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

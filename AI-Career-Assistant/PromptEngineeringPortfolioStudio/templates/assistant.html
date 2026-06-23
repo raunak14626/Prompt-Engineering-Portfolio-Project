@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="card-title">AI Assistant</h2>
+      <p class="text-muted">Get local AI-style prompt improvement guidance without using any external API. Use the assistant to refine prompt wording, add constraints, and generate structured prompt templates.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-7">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Prompt Refinement</h5>
+          <form method="post">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+              {{ form.prompt_text.label(class_='form-label') }}
+              {{ form.prompt_text(class_='form-control', rows='5', placeholder='Enter your prompt idea or description') }}
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                {{ form.category.label(class_='form-label') }}
+                {{ form.category(class_='form-select') }}
+              </div>
+              <div class="col-md-6 mb-3">
+                {{ form.audience.label(class_='form-label') }}
+                {{ form.audience(class_='form-control', placeholder='e.g. hiring managers') }}
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                {{ form.tone.label(class_='form-label') }}
+                {{ form.tone(class_='form-control', placeholder='e.g. professional') }}
+              </div>
+              <div class="col-md-4 mb-3">
+                {{ form.word_count.label(class_='form-label') }}
+                {{ form.word_count(class_='form-control', placeholder='e.g. 250') }}
+              </div>
+              <div class="col-md-4 mb-3">
+                {{ form.output_format.label(class_='form-label') }}
+                {{ form.output_format(class_='form-control', placeholder='e.g. bullet list') }}
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Generate Assistance</button>
+          </form>
+        </div>
+      </div>
+
+      {% if response %}
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Refined Prompt</h5>
+          <pre class="bg-light p-3 rounded">{{ response.refined_prompt }}</pre>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Analysis Scores</h5>
+          {% for key, value in response.analysis.scores.items() %}
+            <div class="mb-2">
+              <strong>{{ key | capitalize }}</strong>
+              <div class="progress" style="height: 8px;">
+                <div class="progress-bar" role="progressbar" style="width: {{ value }}%;" aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <small class="text-muted">{{ value }}%</small>
+            </div>
+          {% endfor %}
+          <div class="mt-3">
+            <strong>Overall</strong>
+            <span class="badge bg-success">{{ response.analysis.overall }}%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Suggestions</h5>
+          <ul class="list-group list-group-flush">
+            {% for tip in response.tips %}
+              <li class="list-group-item">{{ tip }}</li>
+            {% else %}
+              <li class="list-group-item text-muted">No additional suggestions available.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">How It Works</h5>
+          <p class="text-muted">The assistant uses built-in prompt heuristics to evaluate clarity, specificity, context, constraints, and structure. It then suggests improvements and generates prompt templates using only local logic.</p>
+          <ul>
+            <li>Refines prompt wording</li>
+            <li>Adds audience and formatting details</li>
+            <li>Suggests word count and output requirements</li>
+            <li>Generates ready-to-use prompt examples</li>
+          </ul>
+        </div>
+      </div>
+
+      {% if response %}
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Assistant Templates</h5>
+          {% for template in response.templates %}
+            <div class="mb-3">
+              <h6>{{ template.title }}</h6>
+              <pre class="bg-light p-3 rounded">{{ template.prompt }}</pre>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Starter Templates</h5>
+          <p class="small text-muted">Try one of these categories with your idea to see better prompt structure.</p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Career: Resume, cover letter, or interview prompt</li>
+            <li class="list-group-item">Content Writing: Blog, article, or portfolio section prompt</li>
+            <li class="list-group-item">Coding: Code review, refactor, or helper prompt</li>
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
